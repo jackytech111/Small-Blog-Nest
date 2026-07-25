@@ -1,4 +1,5 @@
 import { DataSourceOptions } from 'typeorm';
+import { join } from 'path';
 
 const config: DataSourceOptions = {
   type: 'postgres',
@@ -7,6 +8,8 @@ const config: DataSourceOptions = {
   username: 'devuser',
   password: '123456',
   database: 'blog',
+  // Giải pháp an toàn nhất cho cả môi trường Dev (ts) và Prod (js) trong NestJS
+  entities: [join(__dirname, '**', '*.entity.{ts,js}')],
   synchronize: true,
 };
 
