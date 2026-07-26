@@ -7,7 +7,7 @@ export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Post()
-  createUser(@Body('user') createUserDto: CreateUserDto): CreateUserDto {
-    return this.userService.createUser(createUserDto);
+  async createUser(@Body('user') createUserDto: CreateUserDto): Promise<any> {
+    return await this.userService.createUser(createUserDto);
   }
 }
