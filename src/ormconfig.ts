@@ -1,6 +1,5 @@
-import { DataSourceOptions } from 'typeorm';
+import { DataSourceOptions, DataSource } from 'typeorm';
 import { join } from 'path';
-import { DataSource } from 'typeorm/browser';
 
 const config: DataSourceOptions = {
   type: 'postgres',
